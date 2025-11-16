@@ -1,0 +1,49 @@
+/* styles/Home.module.css */
+
+.container {
+  padding: 0 2rem;
+}
+
+.header {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.highlight {
+  color: #0070f3;
+}
+
+.description {
+  font-size: 1.25rem;
+  color: #666;
+}
+
+.main {
+  margin: 2rem 0;
+}
+
+.blogSection {
+  margin: 2rem 0;
+}
+
+.blogList {
+  list-style: none;
+  padding: 0;
+}
+
+.blogList li {
+  margin: 0.5rem 0;
+  font-size: 1.125rem;
+}
+
+.footer {
+  text-align: center;
+  margin: 2rem 0;
+  font-size: 0.875rem;
+  color: #999;
+}
