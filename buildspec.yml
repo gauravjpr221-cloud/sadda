@@ -1,0 +1,32 @@
+version: 0.2
+
+env:
+  secrets-manager:
+    SSH_KEY: "EC2_DEPLOY_KEY"   # private key from Secret Manager
+  variables:
+    HOST: "3.237.36.123"        # EC2 public IP
+    USER: "ubuntu"
+    APP_DIR: "/var/www/app"
+
+phases:
+  install:
+    commands:
+      - apt-get update -y
+      - apt-get install -y openssh-client
+
+  pre_build:
+    commands:
+      - echo "$SSH_KEY" > private_key.pem
+      - chmod 600 private_key.pem
+      - echo "Starting SSH deployment..."
+
+  build:
+    commands:
+      - echo "Uploading files..."
+      - scp -o StrictHostKeyChecking=no -i private_key.pem -r . $USER@$HOST:$APP_DIR
+
+  post_build:
+    commands:
+      - echo "Restarting app on EC2..."
+      - ssh -o StrictHostKeyChecking=no -i private_key.pem $USER@$HOST "cd $APP_DIR && npm install && pm2 restart all || pm2 start server.js"
+      - echo "Deployment finished."
